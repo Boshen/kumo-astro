@@ -117,7 +117,7 @@ The packages have cross-dependencies. Order matters:
 ```bash
 # Development
 pnpm dev                                    # Docs dev server (localhost:4321)
-pnpm lint                                   # oxlint + custom rules
+pnpm lint                                   # vp lint (Oxlint) + custom rules
 pnpm typecheck                              # TypeScript check all packages
 
 # Component library
@@ -178,7 +178,7 @@ All constants must come from `shared.ts`. Hardcoded values fail drift detection.
 
 ## Custom Lint Rules
 
-The repo uses oxlint with 5 custom JS rules in `lint/` (shared) and `packages/kumo/lint/` (adds `no-deprecated-props`).
+The repo uses Oxlint (`vp lint`) with 5 custom JS rules in `packages/kumo/lint/`, configured in the root `vite.config.ts`.
 
 Key rules:
 

@@ -301,6 +301,7 @@ function _Text<Variant extends TextVariant = "body">(
   // Heading variants no longer auto-select h1/h2/h3 to avoid coupling visual
   // presentation to semantic HTML. Use the `as` prop to set the appropriate
   // heading level for your document outline (e.g., as="h2").
+  // oxlint-disable-next-line react-hooks/rules-of-hooks -- `_Text` is a component; it is wrapped by `forwardRef`
   const Component = useMemo(() => {
     if (as) return as;
     if (["mono", "mono-secondary"].includes(variant)) return "span";

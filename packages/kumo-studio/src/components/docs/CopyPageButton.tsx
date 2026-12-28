@@ -11,6 +11,7 @@ import {
 } from "@phosphor-icons/react";
 import { ClaudeIcon } from "./icons/ClaudeIcon";
 
+// oxlint-disable-next-line kumo/no-tailwind-dark-variant -- prompt text, not class names
 const KUMO_DESIGN_RULES = `## Package Status (read this first)
 - @cloudflare/kumo — the React component library. Published to npm. Use this for React projects.
 - @cloudflare/kumo-astro — the Astro component library. NOT yet published to npm. If the user is in an Astro project, use @cloudflare/kumo React components as client islands instead.

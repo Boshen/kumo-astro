@@ -200,6 +200,7 @@ const ResizableHandle = React.forwardRef<HTMLDivElement, ResizableHandleProps>(
         }}
         role="separator"
         aria-orientation={isHorizontal ? "vertical" : "horizontal"}
+        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a window splitter is a focusable separator
         tabIndex={0}
         data-panel-handle=""
         className={cn(
@@ -225,6 +226,7 @@ const ResizableHandle = React.forwardRef<HTMLDivElement, ResizableHandleProps>(
             {Array.from({ length: 3 }).map((_, i) => (
               <div
                 key={i}
+                // oxlint-disable-next-line kumo/no-primitive-colors -- FIXME: `kumo-subtle` is only a text token, so the dots have no color
                 className={cn(
                   "rounded-full bg-kumo-subtle/60",
                   isHorizontal ? "h-0.5 w-1" : "h-1 w-0.5",

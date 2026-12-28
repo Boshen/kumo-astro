@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { render, screen } from "@testing-library/react";
 import { Kbd, KUMO_KBD_VARIANTS, KUMO_KBD_DEFAULT_VARIANTS } from "./kbd";
 

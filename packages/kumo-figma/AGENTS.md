@@ -30,7 +30,7 @@ kumo-figma/
 │   ├── figma-api.ts               # Low-level Figma REST client (723 lines)
 │   ├── color-utils.ts             # oklch → sRGB conversion (uses culori)
 │   └── maybe-sync.ts              # Conditional sync gate (skips if no FIGMA_TOKEN)
-└── vitest.config.ts               # Node env (no DOM)
+└── vite.config.ts                 # Vitest: Node env (no DOM)
 ```
 
 ## WHERE TO LOOK

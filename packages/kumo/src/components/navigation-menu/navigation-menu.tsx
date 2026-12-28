@@ -53,6 +53,7 @@ const NavigationMenuRoot = React.forwardRef<HTMLElement, NavigationMenuProps>(
 
     return (
       <NavMenuContext.Provider value={{ activeValue, setActiveValue: handleSetActive }}>
+        {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- closes the open item when the pointer leaves; the items handle keyboard use */}
         <nav
           ref={ref}
           aria-label="Main navigation"

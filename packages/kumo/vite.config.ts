@@ -1,9 +1,8 @@
-import { defineConfig } from "vite";
+import { defineConfig, esmExternalRequirePlugin } from "vite-plus";
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
 import { readdirSync } from "fs";
 import dts from "vite-plugin-dts";
-import preserveDirectives from "rollup-plugin-preserve-directives";
 import { rebuildSignalPlugin } from "./vite-plugin-rebuild-signal";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -34,6 +33,13 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [
+      // Some bundled dependencies are CommonJS and call `require("react")`.
+      // Rolldown keeps those calls as they are, which fails when Node imports
+      // the published ESM. This plugin turns them into imports. React must be
+      // listed here and not in `external` below.
+      esmExternalRequirePlugin({
+        external: [/^react(\/|$)/, /^react-dom(\/|$)/],
+      }),
       dts({
         include: ["src/**/*", "ai/**/*", "scripts/theme-generator/**/*"],
         exclude: ["**/*.test.ts", "**/*.test.tsx", "**/*.stories.tsx"],
@@ -275,15 +281,14 @@ export default defineConfig(({ mode }) => {
           return `${entryName}.js`;
         },
       },
-      rollupOptions: {
+      rolldownOptions: {
+        // The banner below adds "use client" back to every client chunk.
+        checks: { moduleLevelDirective: false },
         // Externalize dependencies that shouldn't be bundled
         external: (id, importer) => {
           // Only externalize peer dependencies - bundle everything else
           switch (true) {
-            case id === "react":
-            case id.startsWith("react/"):
-            case id === "react-dom":
-            case id.startsWith("react-dom/"):
+            // React is externalized by `esmExternalRequirePlugin` above.
             case id === "@phosphor-icons/react":
               return true;
             // Externalize shiki for server entry - it should be resolved at runtime in Node.js
@@ -367,9 +372,9 @@ export default defineConfig(({ mode }) => {
         // Note: preserveDirectives plugin removed - it only works with preserveModules: true
         // We use output.banner instead to add "use client" to all chunks
         plugins: [],
-        // Enable Rollup caching for faster rebuilds
-        cache: isDev,
       },
+      // The Vite 7 default. Vite 8 raised it, which would drop older browsers.
+      target: ["chrome107", "edge107", "firefox104", "safari16"],
       // Faster sourcemaps in dev
       sourcemap: isDev ? "inline" : true,
       // Skip minification in dev for faster rebuilds

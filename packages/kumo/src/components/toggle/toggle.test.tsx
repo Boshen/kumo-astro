@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vite-plus/test";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { Toggle, KUMO_TOGGLE_VARIANTS, KUMO_TOGGLE_DEFAULT_VARIANTS } from "./toggle";
 

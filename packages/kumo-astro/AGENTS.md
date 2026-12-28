@@ -125,6 +125,6 @@ This avoids duplicating variant logic. The React components themselves are NOT i
 ```bash
 pnpm --filter @cloudflare/kumo-astro build        # TypeScript compile (utils + behaviors)
 pnpm --filter @cloudflare/kumo-astro typecheck    # astro check (validates .astro files)
-pnpm --filter @cloudflare/kumo-astro lint         # oxlint
+pnpm --filter @cloudflare/kumo-astro lint         # vp lint (Oxlint)
 pnpm --filter @cloudflare/kumo-astro test         # Playwright smoke + a11y tests
 ```

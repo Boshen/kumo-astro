@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { render, screen } from "@testing-library/react";
 import { Card, KUMO_CARD_VARIANTS, KUMO_CARD_DEFAULT_VARIANTS } from "./card";
 

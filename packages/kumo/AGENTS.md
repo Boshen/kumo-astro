@@ -25,7 +25,7 @@ kumo/
 │   ├── theme-generator/     # Theme CSS codegen from config.ts
 │   ├── generate-primitives.ts
 │   └── css-build.ts         # Post-Vite CSS processing
-├── lint/                    # 5 custom oxlint rules (superset of root lint/)
+├── lint/                    # 5 custom Oxlint rules, loaded by the root vite.config.ts
 ├── tests/imports/           # Structural validation: export paths, package.json, build entries
 ├── vite.config.ts           # Library mode, dynamic primitive discovery, PLOP marker
 └── vitest.config.ts         # happy-dom, v8 coverage, path aliases
@@ -50,7 +50,7 @@ kumo/
 
 ### Build System
 
-- **Three-step build**: `vite build` → `css-build.ts` (copies CSS + `@tailwindcss/cli`) → `build-cli.ts` (esbuild)
+- **Three-step build**: `vp build` (Vite+, Rolldown) → `css-build.ts` (copies CSS + `@tailwindcss/cli`) → `build-cli.ts` (esbuild)
 - **Bundled deps**: `@base-ui/react`, `clsx`, `tailwind-merge` are bundled (not external)
 - **External peers**: `react`, `react-dom`, `@phosphor-icons/react` only
 - **`"use client"` banner**: Injected on ALL output chunks for RSC compatibility
