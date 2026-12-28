@@ -177,7 +177,6 @@ function ToggleGroupItem({
   return (
     <button
       type="button"
-      role="button"
       aria-pressed={isPressed}
       data-state={isPressed ? "on" : "off"}
       disabled={isDisabled}

@@ -6,10 +6,9 @@
  */
 
 import { describe, expect, it, beforeEach, afterEach } from "vitest";
-import { writeFileSync, existsSync, readFileSync } from "node:fs";
+import { writeFileSync, existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { mkdirSync, rmSync } from "node:fs";
 import { configExists, readConfig, writeConfig } from "../utils/config";
 
 describe("init command integration", () => {

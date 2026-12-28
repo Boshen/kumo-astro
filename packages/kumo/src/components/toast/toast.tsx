@@ -1,12 +1,13 @@
-import {
-  Toast,
+import type {
   ToastManagerAddOptions,
   ToastObject,
 } from "@base-ui/react/toast";
+import { Toast } from "@base-ui/react/toast";
 import type React from "react";
 import { cn } from "../../utils/cn";
 import { resolveVariant } from "../../utils/resolve-variant";
-import { Button, ButtonProps } from "../../components/button";
+import type { ButtonProps } from "../../components/button";
+import { Button } from "../../components/button";
 import {
   usePortalContainer,
   type PortalContainer,

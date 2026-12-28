@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, DropdownMenu } from "@cloudflare/kumo";
+import { Button, DropdownMenu, cn } from "@cloudflare/kumo";
 import {
   CopySimpleIcon,
   LinkSimpleIcon,
@@ -7,10 +7,9 @@ import {
   CaretDownIcon,
   CheckIcon,
   SparkleIcon,
+  OpenAiLogo,
 } from "@phosphor-icons/react";
-import { OpenAiLogo } from "@phosphor-icons/react";
 import { ClaudeIcon } from "./icons/ClaudeIcon";
-import { cn } from "@cloudflare/kumo";
 
 const KUMO_DESIGN_RULES = `## Package Status (read this first)
 - @cloudflare/kumo — the React component library. Published to npm. Use this for React projects.
