@@ -136,11 +136,6 @@ export function Tabs({
   size = KUMO_TABS_DEFAULT_VARIANTS.size,
 }: TabsProps) {
   const items: TabsItem[] = tabs ?? [];
-
-  if (items.length === 0) {
-    return null;
-  }
-
   const fallbackValue = items[0]?.value;
   const isControlled = value !== undefined;
   const rootProps = {
@@ -151,8 +146,15 @@ export function Tabs({
   const isSegmented = variant === "segmented";
   const isUnderline = variant === "underline";
   const isSm = size === "sm";
-  const { ref: listRef, isOverflowing } = useOverflowDetect(isSegmented);
+  // Hooks must run on every render, so the empty check comes after them.
+  const { ref: listRef, isOverflowing } = useOverflowDetect(
+    isSegmented && items.length > 0,
+  );
   const bindDrag = useHorizontalDragScroll(listRef, isOverflowing);
+
+  if (items.length === 0) {
+    return null;
+  }
 
   return (
     <TabsPrimitive.Root
