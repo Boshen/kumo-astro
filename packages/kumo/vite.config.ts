@@ -218,10 +218,7 @@ export default defineConfig(({ mode }) => {
             __dirname,
             "src/components/navigation-menu/index.ts",
           ),
-          "components/kbd": resolve(
-            __dirname,
-            "src/components/kbd/index.ts",
-          ),
+          "components/kbd": resolve(__dirname, "src/components/kbd/index.ts"),
           "components/separator": resolve(
             __dirname,
             "src/components/separator/index.ts",
@@ -230,10 +227,7 @@ export default defineConfig(({ mode }) => {
             __dirname,
             "src/components/aspect-ratio/index.ts",
           ),
-          "components/card": resolve(
-            __dirname,
-            "src/components/card/index.ts",
-          ),
+          "components/card": resolve(__dirname, "src/components/card/index.ts"),
           "components/toggle": resolve(
             __dirname,
             "src/components/toggle/index.ts",
@@ -250,8 +244,14 @@ export default defineConfig(({ mode }) => {
             __dirname,
             "src/components/native-select/index.ts",
           ),
-          "components/hover-card": resolve(__dirname, "src/components/hover-card/index.ts"),
-          "components/resizable": resolve(__dirname, "src/components/resizable/index.ts"),
+          "components/hover-card": resolve(
+            __dirname,
+            "src/components/hover-card/index.ts",
+          ),
+          "components/resizable": resolve(
+            __dirname,
+            "src/components/resizable/index.ts",
+          ),
           // PLOP_INJECT_COMPONENT_ENTRY
           // Utils entry point
           utils: resolve(__dirname, "src/utils/index.ts"),

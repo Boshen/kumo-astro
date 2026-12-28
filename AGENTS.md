@@ -29,19 +29,19 @@ kumo/
 
 ## WHERE TO LOOK
 
-| Task                        | Location                                           | Notes                                                    |
-| --------------------------- | -------------------------------------------------- | -------------------------------------------------------- |
-| Component API               | `packages/kumo/ai/component-registry.{json,md}`    | Source of truth. Query with `jq` or CLI                  |
-| React component source      | `packages/kumo/src/components/{name}/{name}.tsx`   | Standard pattern                                         |
-| Astro component source      | `packages/kumo-astro/src/components/{Name}.astro`  | 90 `.astro` files; no React                              |
-| Astro behavior modules      | `packages/kumo-astro/src/lib/behaviors/`           | Vanilla-JS interactivity (focus-trap, popover, etc.)     |
-| Blocks (installable via CLI)| `packages/kumo/src/blocks/`                        | NOT library exports; installed via `kumo add`            |
-| Blocks showcase pages       | `packages/kumo-blocks/src/pages/blocks/`           | Full-page layout examples (private site)                 |
-| Semantic tokens             | `packages/kumo/src/styles/theme-kumo.css`          | AUTO-GENERATED; edit `scripts/theme-generator/config.ts` |
-| Custom lint rules           | `packages/kumo/lint/`                              | Loaded by the root `vite.config.ts`                      |
-| Demo examples               | `packages/kumo-docs-astro/src/components/demos/`   | Feed into registry codegen                               |
-| CI scripts                  | `ci/`                                              | Reporter system, versioning, deployment                  |
-| Figma generators            | `packages/kumo-figma/src/generators/`              | 37 component generators                                  |
+| Task                         | Location                                          | Notes                                                    |
+| ---------------------------- | ------------------------------------------------- | -------------------------------------------------------- |
+| Component API                | `packages/kumo/ai/component-registry.{json,md}`   | Source of truth. Query with `jq` or CLI                  |
+| React component source       | `packages/kumo/src/components/{name}/{name}.tsx`  | Standard pattern                                         |
+| Astro component source       | `packages/kumo-astro/src/components/{Name}.astro` | 90 `.astro` files; no React                              |
+| Astro behavior modules       | `packages/kumo-astro/src/lib/behaviors/`          | Vanilla-JS interactivity (focus-trap, popover, etc.)     |
+| Blocks (installable via CLI) | `packages/kumo/src/blocks/`                       | NOT library exports; installed via `kumo add`            |
+| Blocks showcase pages        | `packages/kumo-blocks/src/pages/blocks/`          | Full-page layout examples (private site)                 |
+| Semantic tokens              | `packages/kumo/src/styles/theme-kumo.css`         | AUTO-GENERATED; edit `scripts/theme-generator/config.ts` |
+| Custom lint rules            | `packages/kumo/lint/`                             | Loaded by the root `vite.config.ts`                      |
+| Demo examples                | `packages/kumo-docs-astro/src/components/demos/`  | Feed into registry codegen                               |
+| CI scripts                   | `ci/`                                             | Reporter system, versioning, deployment                  |
+| Figma generators             | `packages/kumo-figma/src/generators/`             | 37 component generators                                  |
 
 ## CONVENTIONS
 
@@ -107,8 +107,11 @@ Astro components import **variant functions and types only** from `@cloudflare/k
 ```astro
 ---
 import { cn } from "../utils/cn";
-import { badgeVariants, type KumoBadgeVariant, KUMO_BADGE_DEFAULT_VARIANTS }
-  from "@cloudflare/kumo/components/badge";
+import {
+  badgeVariants,
+  type KumoBadgeVariant,
+  KUMO_BADGE_DEFAULT_VARIANTS,
+} from "@cloudflare/kumo/components/badge";
 
 interface Props {
   variant?: KumoBadgeVariant;
@@ -116,18 +119,24 @@ interface Props {
   [key: string]: unknown;
 }
 
-const { variant = KUMO_BADGE_DEFAULT_VARIANTS.variant, class: className, ...rest } = Astro.props;
+const {
+  variant = KUMO_BADGE_DEFAULT_VARIANTS.variant,
+  class: className,
+  ...rest
+} = Astro.props;
 ---
 
-<span class={cn(badgeVariants({ variant }), className)} {...rest}><slot /></span>
+<span class={cn(badgeVariants({ variant }), className)} {...rest}>
+  <slot />
+</span>
 ```
 
-| React convention   | Astro equivalent                                    |
-| ------------------ | --------------------------------------------------- |
-| `children`         | `<slot />`                                          |
-| `className` prop   | `class` prop (renamed via `class: className`)       |
-| `forwardRef`       | Not needed — static HTML                            |
-| Client interactivity | Inline `<script>` + vanilla-JS behavior modules  |
+| React convention     | Astro equivalent                                |
+| -------------------- | ----------------------------------------------- |
+| `children`           | `<slot />`                                      |
+| `className` prop     | `class` prop (renamed via `class: className`)   |
+| `forwardRef`         | Not needed — static HTML                        |
+| Client interactivity | Inline `<script>` + vanilla-JS behavior modules |
 
 ### Behavior Modules
 
@@ -234,18 +243,18 @@ Cross-package dependency: registry codegen requires docs demo metadata. Run `cod
 
 ## TOOLCHAIN
 
-| Tool       | Version   | Notes                                  |
-| ---------- | --------- | -------------------------------------- |
-| Node       | ^24.12.0  | Engine constraint                      |
-| pnpm       | >=10.21.0 | Workspace manager                      |
-| TypeScript | 5.9.2     | Via pnpm catalog                       |
+| Tool       | Version   | Notes                                                                                                   |
+| ---------- | --------- | ------------------------------------------------------------------------------------------------------- |
+| Node       | ^24.12.0  | Engine constraint                                                                                       |
+| pnpm       | >=10.21.0 | Workspace manager                                                                                       |
+| TypeScript | 5.9.2     | Via pnpm catalog                                                                                        |
 | Vite+      | 1.12.0    | `vp build`, `vp test`, `vp lint` and `vp fmt`. The Astro sites use the Vite version that Astro installs |
-| Tailwind   | 4.1.17    | v4 with `light-dark()` tokens          |
-| Oxlint     | Vite+     | `@cloudflare/oxlint-config` + 5 custom JS rules, configured in the root `vite.config.ts` |
-| Oxfmt      | Vite+     | Configured in the root `vite.config.ts` |
-| Vitest     | Vite+     | happy-dom env, v8 coverage             |
-| Changesets | latest    | Version management                     |
-| Astro      | latest    | Docs framework                         |
+| Tailwind   | 4.1.17    | v4 with `light-dark()` tokens                                                                           |
+| Oxlint     | Vite+     | `@cloudflare/oxlint-config` + 5 custom JS rules, configured in the root `vite.config.ts`                |
+| Oxfmt      | Vite+     | Configured in the root `vite.config.ts`                                                                 |
+| Vitest     | Vite+     | happy-dom env, v8 coverage                                                                              |
+| Changesets | latest    | Version management                                                                                      |
+| Astro      | latest    | Docs framework                                                                                          |
 
 ## SECURITY
 

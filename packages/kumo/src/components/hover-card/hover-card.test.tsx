@@ -54,11 +54,15 @@ describe("HoverCard", () => {
     );
 
     fireEvent.mouseEnter(screen.getByText("Hover").parentElement!);
-    await act(async () => { vi.runAllTimers(); });
+    await act(async () => {
+      vi.runAllTimers();
+    });
     expect(screen.getByText("Content")).toBeTruthy();
 
     fireEvent.mouseLeave(screen.getByText("Hover").parentElement!);
-    await act(async () => { vi.runAllTimers(); });
+    await act(async () => {
+      vi.runAllTimers();
+    });
     expect(screen.queryByText("Content")).toBeNull();
     vi.useRealTimers();
   });

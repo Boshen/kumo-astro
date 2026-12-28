@@ -10,11 +10,11 @@ Versioning is managed by [Changesets](https://github.com/changesets/changesets).
 
 There are three publish paths:
 
-| Path | When | Who triggers it |
-|---|---|---|
+| Path                                                  | When                                   | Who triggers it                 |
+| ----------------------------------------------------- | -------------------------------------- | ------------------------------- |
 | [Automatic production](#automatic-production-release) | "Version Packages" PR merges to `main` | Automated (`changesets/action`) |
-| [Beta](#beta-release) | Any branch, any time | Developer or CI |
-| [Manual production](#manual-production-release) | On demand | Developer only |
+| [Beta](#beta-release)                                 | Any branch, any time                   | Developer or CI                 |
+| [Manual production](#manual-production-release)       | On demand                              | Developer only                  |
 
 ---
 
@@ -174,11 +174,11 @@ PACKAGE_NAME=@cloudflare/kumo-astro PACKAGE_PATH=packages/kumo-astro GITHUB_TOKE
 
 ## Required Secrets
 
-| Secret | Used by | How to get it |
-|---|---|---|
-| `NPM_TOKEN` | All publish flows | npm → Account Settings → Access Tokens → "Automation" type |
-| `GITHUB_TOKEN` | `release.yml`, `release-production.sh` | Auto-injected by Actions; set manually for local use |
-| `NPM_CONFIG_PROVENANCE` | `release.yml` | Set to `true` in CI env — enables npm provenance attestation |
+| Secret                  | Used by                                | How to get it                                                |
+| ----------------------- | -------------------------------------- | ------------------------------------------------------------ |
+| `NPM_TOKEN`             | All publish flows                      | npm → Account Settings → Access Tokens → "Automation" type   |
+| `GITHUB_TOKEN`          | `release.yml`, `release-production.sh` | Auto-injected by Actions; set manually for local use         |
+| `NPM_CONFIG_PROVENANCE` | `release.yml`                          | Set to `true` in CI env — enables npm provenance attestation |
 
 ---
 
@@ -210,12 +210,12 @@ This repo is a fork of the upstream Cloudflare Kumo library, used as a proof-of-
 
 Four independent layers of protection were added, so that no single change can accidentally re-enable publishing:
 
-| Layer | File | Change | Why |
-|---|---|---|---|
-| GitHub Actions — release | `.github/workflows/release.yml` | Job `if` set to `false` | Prevents `changesets/action` from running on `main` and publishing to npm |
-| GitHub Actions — preview | `.github/workflows/preview.yml` | `pkg-preview` job `if` set to `false` | Prevents `pkg-pr-new` from publishing installable PR previews |
-| npm scripts | `package.json` | `release`, `release:beta`, `release:production`, `publish:beta` replaced with `exit 1` | Prevents accidental local publishes; prints a clear error pointing here |
-| Changesets config | `.changeset/config.json` | `access` changed from `"public"` to `"restricted"` | `changeset publish` will refuse to push to npm's public registry even if the scripts above are bypassed |
+| Layer                    | File                            | Change                                                                                 | Why                                                                                                     |
+| ------------------------ | ------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| GitHub Actions — release | `.github/workflows/release.yml` | Job `if` set to `false`                                                                | Prevents `changesets/action` from running on `main` and publishing to npm                               |
+| GitHub Actions — preview | `.github/workflows/preview.yml` | `pkg-preview` job `if` set to `false`                                                  | Prevents `pkg-pr-new` from publishing installable PR previews                                           |
+| npm scripts              | `package.json`                  | `release`, `release:beta`, `release:production`, `publish:beta` replaced with `exit 1` | Prevents accidental local publishes; prints a clear error pointing here                                 |
+| Changesets config        | `.changeset/config.json`        | `access` changed from `"public"` to `"restricted"`                                     | `changeset publish` will refuse to push to npm's public registry even if the scripts above are bypassed |
 
 ### What is still active
 
@@ -231,23 +231,29 @@ The following CI flows remain fully functional — they do not publish packages:
 When the package is ready for a real release:
 
 1. **`.changeset/config.json`** — change `"access"` back to `"public"`:
+
    ```json
    "access": "public"
    ```
 
 2. **`.github/workflows/release.yml`** — restore the original `if` condition on the `release` job:
+
    ```yaml
    if: ${{ github.repository_owner == 'cloudflare' }}
    ```
+
    Or, if publishing from a personal/org fork, remove the `if` condition entirely (the job will run for any push to `main`).
 
 3. **`.github/workflows/preview.yml`** — restore the original `if` condition on the `pkg-preview` job:
+
    ```yaml
    if: ${{ github.repository_owner == 'cloudflare' }}
    ```
+
    Same note as above — adjust the owner check to match your GitHub org/username.
 
 4. **`package.json`** — restore the real publish scripts:
+
    ```json
    "publish:beta": "bash ci/versioning/publish-beta.sh",
    "release": "pnpm build:all && changeset publish",

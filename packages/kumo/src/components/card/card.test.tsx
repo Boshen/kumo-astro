@@ -27,12 +27,16 @@ describe("Card", () => {
 
   it("applies elevated variant classes", () => {
     const { container } = render(<Card variant="elevated">x</Card>);
-    expect((container.firstChild as HTMLElement).className).toContain("bg-kumo-elevated");
+    expect((container.firstChild as HTMLElement).className).toContain(
+      "bg-kumo-elevated",
+    );
   });
 
   it("applies ghost variant classes", () => {
     const { container } = render(<Card variant="ghost">x</Card>);
-    expect((container.firstChild as HTMLElement).className).toContain("bg-transparent");
+    expect((container.firstChild as HTMLElement).className).toContain(
+      "bg-transparent",
+    );
   });
 
   it("exports KUMO_CARD_VARIANTS with variant axis", () => {

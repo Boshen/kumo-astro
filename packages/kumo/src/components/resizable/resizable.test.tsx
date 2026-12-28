@@ -35,7 +35,9 @@ describe("Resizable", () => {
         <Resizable.Panel>A</Resizable.Panel>
       </Resizable>,
     );
-    expect((container.firstChild as HTMLElement).className).toContain("flex-col");
+    expect((container.firstChild as HTMLElement).className).toContain(
+      "flex-col",
+    );
   });
 
   it("handle has role=separator", () => {

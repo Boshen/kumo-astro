@@ -6,7 +6,13 @@
  */
 
 import { describe, expect, it, beforeEach, afterEach } from "vite-plus/test";
-import { writeFileSync, existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import {
+  writeFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+} from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { configExists, readConfig, writeConfig } from "../utils/config";

@@ -33,7 +33,9 @@ describe("Kbd", () => {
 
   it("merges custom className", () => {
     const { container } = render(<Kbd className="my-custom">K</Kbd>);
-    expect((container.querySelector("kbd") as HTMLElement).className).toContain("my-custom");
+    expect((container.querySelector("kbd") as HTMLElement).className).toContain(
+      "my-custom",
+    );
   });
 
   it("exports KUMO_KBD_VARIANTS with size axis", () => {

@@ -14,7 +14,7 @@ export default defineConfig({
         // Remove after updating locators for full, case-sensitive matches.
         // https://viteplus.dev/guide/vitest-v5#remove-unneeded-compatibility-settings
         // https://vitest.dev/guide/migration/#locators-are-strict-by-default
-        exact: false
+        exact: false,
       },
       enabled: true,
       provider: playwright(),

@@ -181,7 +181,10 @@ interface CopyPageButtonProps {
   componentName?: string;
 }
 
-export function CopyPageButton({ align = "end", componentName }: CopyPageButtonProps) {
+export function CopyPageButton({
+  align = "end",
+  componentName,
+}: CopyPageButtonProps) {
   const [copied, setCopied] = useState(false);
 
   const getMarkdownUrl = () => {

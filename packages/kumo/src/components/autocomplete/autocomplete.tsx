@@ -33,7 +33,13 @@ export interface KumoAutocompleteVariantsProps {
 export function autocompleteVariants({
   size = KUMO_AUTOCOMPLETE_DEFAULT_VARIANTS.size,
 }: KumoAutocompleteVariantsProps = {}) {
-  return cn(resolveVariant(KUMO_INPUT_VARIANTS.size, size, KUMO_AUTOCOMPLETE_DEFAULT_VARIANTS.size).classes);
+  return cn(
+    resolveVariant(
+      KUMO_INPUT_VARIANTS.size,
+      size,
+      KUMO_AUTOCOMPLETE_DEFAULT_VARIANTS.size,
+    ).classes,
+  );
 }
 
 /**
