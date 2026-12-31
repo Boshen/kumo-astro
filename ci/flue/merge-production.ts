@@ -158,6 +158,8 @@ if (alreadyMerged) {
       "-c",
       "commit.gpgSign=false",
       "commit",
+      // The merge can add upstream git hooks. Do not run them here.
+      "--no-verify",
       "-m",
       `chore: merge upstream production ${productionCommit.slice(0, 12)}`,
     ],
