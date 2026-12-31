@@ -482,7 +482,7 @@
     "lint": "pnpm run lint:oxlint",
     "lint:oxlint": "vp lint src/",
     "test": "CI=true vp test run --project=unit",
-    "test:ui": "vp test --ui",
+    "test:ui": "vp test watch --ui",
     "test:run": "vp test run",
     "test:unit": "vp test run --project=unit",
     "test:coverage": "vp test run --coverage",
@@ -491,7 +491,7 @@
     "typecheck": "tsc --noEmit",
     "validate:build": "vp test run --project=unit tests/imports/export-path-validation.test.ts",
     "validate:changeset": "tsx ../../ci/scripts/validate-kumo-changeset.ts",
-    "test:browser": "vp test --config=vitest.browser.config.ts"
+    "test:browser": "vp test watch --config=vitest.browser.config.ts"
   },
   "peerDependencies": {
     "@phosphor-icons/react": "^2.1.10",
