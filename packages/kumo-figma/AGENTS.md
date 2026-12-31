@@ -12,7 +12,7 @@ kumo-figma/
 │   ├── code.ts                    # Plugin entry: GENERATORS array, page management
 │   ├── ui.html                    # Plugin UI
 │   ├── manifest.json              # Figma manifest (main: "code.js")
-│   ├── build.sh                   # Build script: codegen → esbuild (ES2017, IIFE)
+│   ├── build.sh                   # Build script: codegen → vp pack (ES2017, IIFE)
 │   ├── generators/                # → see src/generators/AGENTS.md
 │   │   ├── shared.ts              # ALL constants + utilities (~1544 lines, critical)
 │   │   ├── icon-utils.ts          # Icon creation, placeholder, color binding (308 lines)
@@ -56,7 +56,7 @@ pnpm build =
      b. tsx build-loader-data.ts       → generated/loader-data.json
      c. tsx build-phosphor-icons.ts    → generated/phosphor-icons.json
      d. tsx build-figma-variables.ts   → generated/figma-variables.json
-  3. build:plugin =                    # esbuild → src/code.js (IIFE, ES2017)
+  3. build:plugin =                    # vp pack → src/code.js (IIFE, ES2017)
 ```
 
 ### Testing Philosophy

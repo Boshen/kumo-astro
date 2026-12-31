@@ -321,7 +321,7 @@ pnpm build
   1. sync:maybe          → Syncs design tokens to Figma REST API (only if FIGMA_TOKEN set)
   2. build:data          → Generates theme-data.json, loader-data.json, phosphor-icons.json,
                            figma-variables.json into src/generated/
-  3. build:plugin        → esbuild bundles src/code.ts → src/code.js (IIFE, ES2017)
+  3. build:plugin        → vp pack bundles src/code.ts → src/code.js (IIFE, ES2017)
 ```
 
 **Token sync** (`scripts/sync-tokens-to-figma.ts`) pushes design tokens into a Figma Variables collection via the REST API. Configure in `packages/kumo-figma/scripts/.env`:

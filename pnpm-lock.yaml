@@ -457,9 +457,6 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 22.19.1
-      esbuild:
-        specifier: 0.27.2
-        version: 0.27.2
       tsx:
         specifier: 'catalog:'
         version: 4.20.6
@@ -468,7 +465,7 @@ importers:
         version: 5.9.3
       vite-plus:
         specifier: 'catalog:'
-        version: 1.12.0(@types/node@22.19.1)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2(vitest@5.1.2))(@volar/typescript@2.4.27)(esbuild@0.27.2)(happy-dom@20.8.9)(jiti@2.6.1)(playwright@1.59.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2)
+        version: 1.12.0(@types/node@22.19.1)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2(vitest@5.1.2))(@volar/typescript@2.4.27)(esbuild@0.27.4)(happy-dom@20.8.9)(jiti@2.6.1)(playwright@1.59.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2)
 
   packages/kumo-screenshot-worker:
     dependencies:
@@ -12317,31 +12314,6 @@ snapshots:
       '@oxfmt/binding-win32-x64-msvc': 0.84.0
       vite-plus: 1.12.0(@types/node@22.19.1)(@vitest/browser-playwright@5.1.2(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@22.19.1)(@volar/typescript@2.4.27)(esbuild@0.27.4)(jiti@2.6.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2))(playwright@1.59.1)(vitest@5.1.2))(@vitest/ui@5.1.2(vitest@5.1.2))(@volar/typescript@2.4.27)(esbuild@0.27.4)(happy-dom@20.8.9)(jiti@2.6.1)(playwright@1.59.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2)
 
-  oxfmt@0.84.0(vite-plus@1.12.0(@types/node@22.19.1)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2(vitest@5.1.2))(@volar/typescript@2.4.27)(esbuild@0.27.2)(happy-dom@20.8.9)(jiti@2.6.1)(playwright@1.59.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2)):
-    dependencies:
-      tinypool: 2.2.0
-    optionalDependencies:
-      '@oxfmt/binding-android-arm-eabi': 0.84.0
-      '@oxfmt/binding-android-arm64': 0.84.0
-      '@oxfmt/binding-darwin-arm64': 0.84.0
-      '@oxfmt/binding-darwin-x64': 0.84.0
-      '@oxfmt/binding-freebsd-x64': 0.84.0
-      '@oxfmt/binding-linux-arm-gnueabihf': 0.84.0
-      '@oxfmt/binding-linux-arm-musleabihf': 0.84.0
-      '@oxfmt/binding-linux-arm64-gnu': 0.84.0
-      '@oxfmt/binding-linux-arm64-musl': 0.84.0
-      '@oxfmt/binding-linux-ppc64-gnu': 0.84.0
-      '@oxfmt/binding-linux-riscv64-gnu': 0.84.0
-      '@oxfmt/binding-linux-riscv64-musl': 0.84.0
-      '@oxfmt/binding-linux-s390x-gnu': 0.84.0
-      '@oxfmt/binding-linux-x64-gnu': 0.84.0
-      '@oxfmt/binding-linux-x64-musl': 0.84.0
-      '@oxfmt/binding-openharmony-arm64': 0.84.0
-      '@oxfmt/binding-win32-arm64-msvc': 0.84.0
-      '@oxfmt/binding-win32-ia32-msvc': 0.84.0
-      '@oxfmt/binding-win32-x64-msvc': 0.84.0
-      vite-plus: 1.12.0(@types/node@22.19.1)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2(vitest@5.1.2))(@volar/typescript@2.4.27)(esbuild@0.27.2)(happy-dom@20.8.9)(jiti@2.6.1)(playwright@1.59.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2)
-
   oxfmt@0.84.0(vite-plus@1.12.0(@types/node@22.19.1)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2(vitest@5.1.2))(@volar/typescript@2.4.27)(esbuild@0.27.4)(happy-dom@20.8.9)(jiti@2.6.1)(playwright@1.59.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2)):
     dependencies:
       tinypool: 2.2.0
@@ -12412,29 +12384,6 @@ snapshots:
       '@oxlint/binding-win32-ia32-msvc': 1.99.0
       '@oxlint/binding-win32-x64-msvc': 1.99.0
       vite-plus: 1.12.0(@types/node@22.19.1)(@vitest/browser-playwright@5.1.2(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@22.19.1)(@volar/typescript@2.4.27)(esbuild@0.27.4)(jiti@2.6.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2))(playwright@1.59.1)(vitest@5.1.2))(@vitest/ui@5.1.2(vitest@5.1.2))(@volar/typescript@2.4.27)(esbuild@0.27.4)(happy-dom@20.8.9)(jiti@2.6.1)(playwright@1.59.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2)
-
-  oxlint@1.99.0(vite-plus@1.12.0(@types/node@22.19.1)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2(vitest@5.1.2))(@volar/typescript@2.4.27)(esbuild@0.27.2)(happy-dom@20.8.9)(jiti@2.6.1)(playwright@1.59.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2)):
-    optionalDependencies:
-      '@oxlint/binding-android-arm-eabi': 1.99.0
-      '@oxlint/binding-android-arm64': 1.99.0
-      '@oxlint/binding-darwin-arm64': 1.99.0
-      '@oxlint/binding-darwin-x64': 1.99.0
-      '@oxlint/binding-freebsd-x64': 1.99.0
-      '@oxlint/binding-linux-arm-gnueabihf': 1.99.0
-      '@oxlint/binding-linux-arm-musleabihf': 1.99.0
-      '@oxlint/binding-linux-arm64-gnu': 1.99.0
-      '@oxlint/binding-linux-arm64-musl': 1.99.0
-      '@oxlint/binding-linux-ppc64-gnu': 1.99.0
-      '@oxlint/binding-linux-riscv64-gnu': 1.99.0
-      '@oxlint/binding-linux-riscv64-musl': 1.99.0
-      '@oxlint/binding-linux-s390x-gnu': 1.99.0
-      '@oxlint/binding-linux-x64-gnu': 1.99.0
-      '@oxlint/binding-linux-x64-musl': 1.99.0
-      '@oxlint/binding-openharmony-arm64': 1.99.0
-      '@oxlint/binding-win32-arm64-msvc': 1.99.0
-      '@oxlint/binding-win32-ia32-msvc': 1.99.0
-      '@oxlint/binding-win32-x64-msvc': 1.99.0
-      vite-plus: 1.12.0(@types/node@22.19.1)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2(vitest@5.1.2))(@volar/typescript@2.4.27)(esbuild@0.27.2)(happy-dom@20.8.9)(jiti@2.6.1)(playwright@1.59.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2)
 
   oxlint@1.99.0(vite-plus@1.12.0(@types/node@22.19.1)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2(vitest@5.1.2))(@volar/typescript@2.4.27)(esbuild@0.27.4)(happy-dom@20.8.9)(jiti@2.6.1)(playwright@1.59.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2)):
     optionalDependencies:
@@ -13831,70 +13780,6 @@ snapshots:
       - vue-tsc
       - yaml
 
-  vite-plus@1.12.0(@types/node@22.19.1)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2(vitest@5.1.2))(@volar/typescript@2.4.27)(esbuild@0.27.2)(happy-dom@20.8.9)(jiti@2.6.1)(playwright@1.59.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2):
-    dependencies:
-      '@oxc-project/runtime': 0.163.0
-      '@oxc-project/types': 0.163.0
-      '@oxlint/plugins': 1.99.0
-      '@vitest/browser': 5.1.2(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@22.19.1)(@volar/typescript@2.4.27)(esbuild@0.27.2)(jiti@2.6.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2))(vitest@5.1.2)
-      '@vitest/browser-preview': 5.1.2(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@22.19.1)(@volar/typescript@2.4.27)(esbuild@0.27.2)(jiti@2.6.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2))(vitest@5.1.2)
-      '@vitest/mocker': 5.1.2(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@22.19.1)(@volar/typescript@2.4.27)(esbuild@0.27.2)(jiti@2.6.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2))
-      '@vitest/pretty-format': 5.1.2
-      '@vitest/snapshot': 5.1.2
-      '@vitest/spy': 5.1.2
-      '@vitest/utils': 5.1.2
-      oxfmt: 0.84.0(vite-plus@1.12.0(@types/node@22.19.1)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2(vitest@5.1.2))(@volar/typescript@2.4.27)(esbuild@0.27.2)(happy-dom@20.8.9)(jiti@2.6.1)(playwright@1.59.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2))
-      oxlint: 1.99.0(vite-plus@1.12.0(@types/node@22.19.1)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2(vitest@5.1.2))(@volar/typescript@2.4.27)(esbuild@0.27.2)(happy-dom@20.8.9)(jiti@2.6.1)(playwright@1.59.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2))
-      tsrs: 7.1.0
-      vite: '@voidzero-dev/vite-plus-core@8.4.5000(@types/node@22.19.1)(@volar/typescript@2.4.27)(esbuild@0.27.2)(jiti@2.6.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2)'
-      vitest: 5.1.2(@types/node@22.19.1)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2(vitest@5.1.2))(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@22.19.1)(@volar/typescript@2.4.27)(esbuild@0.27.2)(jiti@2.6.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2))(happy-dom@20.8.9)
-    optionalDependencies:
-      '@vitest/browser-playwright': 5.1.2(playwright@1.59.1)(vite@7.3.3(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(tsx@4.20.6)(yaml@2.8.2))(vitest@5.1.2)
-      '@voidzero-dev/vite-plus-darwin-arm64': 1.12.0
-      '@voidzero-dev/vite-plus-darwin-x64': 1.12.0
-      '@voidzero-dev/vite-plus-linux-arm64-gnu': 1.12.0
-      '@voidzero-dev/vite-plus-linux-arm64-musl': 1.12.0
-      '@voidzero-dev/vite-plus-linux-x64-gnu': 1.12.0
-      '@voidzero-dev/vite-plus-linux-x64-musl': 1.12.0
-      '@voidzero-dev/vite-plus-win32-arm64-msvc': 1.12.0
-      '@voidzero-dev/vite-plus-win32-x64-msvc': 1.12.0
-      playwright: 1.59.1
-    transitivePeerDependencies:
-      - '@arethetypeswrong/core'
-      - '@astrojs/compiler-rs'
-      - '@edge-runtime/vm'
-      - '@opentelemetry/api'
-      - '@types/node'
-      - '@vitejs/devtools'
-      - '@vitest/coverage-istanbul'
-      - '@vitest/coverage-v8'
-      - '@vitest/ui'
-      - '@volar/typescript'
-      - '@vue/language-core'
-      - '@yuku-toolchain/wasm'
-      - bufferutil
-      - esbuild
-      - happy-dom
-      - jiti
-      - jsdom
-      - less
-      - msw
-      - oxlint-tsgolint
-      - publint
-      - sass
-      - sass-embedded
-      - stylus
-      - sugarss
-      - svelte
-      - terser
-      - tsx
-      - typescript
-      - unplugin-unused
-      - unrun
-      - utf-8-validate
-      - vue-tsc
-      - yaml
-
   vite-plus@1.12.0(@types/node@22.19.1)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2(vitest@5.1.2))(@volar/typescript@2.4.27)(esbuild@0.27.4)(happy-dom@20.8.9)(jiti@2.6.1)(playwright@1.59.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2):
     dependencies:
       '@oxc-project/runtime': 0.163.0
@@ -14053,31 +13938,6 @@ snapshots:
       '@types/node': 22.19.1
       '@vitest/browser-playwright': 5.1.2(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@22.19.1)(@volar/typescript@2.4.27)(esbuild@0.27.4)(jiti@2.6.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2))(playwright@1.59.1)(vitest@5.1.2)
       '@vitest/browser-preview': 5.1.2(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@22.19.1)(@volar/typescript@2.4.27)(esbuild@0.27.4)(jiti@2.6.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2))(vitest@5.1.2)
-      '@vitest/ui': 5.1.2(vitest@5.1.2)
-      happy-dom: 20.8.9
-    transitivePeerDependencies:
-      - msw
-
-  vitest@5.1.2(@types/node@22.19.1)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2(vitest@5.1.2))(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@22.19.1)(@volar/typescript@2.4.27)(esbuild@0.27.2)(jiti@2.6.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2))(happy-dom@20.8.9):
-    dependencies:
-      '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@22.19.1)(@volar/typescript@2.4.27)(esbuild@0.27.2)(jiti@2.6.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2))
-      chai: 6.3.0
-      es-module-lexer: 2.3.2
-      expect-type: 1.4.0
-      magic-string: 1.5.3
-      obug: 3.0.0
-      picomatch: 4.0.7
-      std-env: 4.3.0
-      tinybench: 6.2.6
-      tinyexec: 1.6.0
-      tinyglobby: 0.2.17
-      vite: '@voidzero-dev/vite-plus-core@8.4.5000(@types/node@22.19.1)(@volar/typescript@2.4.27)(esbuild@0.27.2)(jiti@2.6.1)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.2)'
-      why-is-node-running: 3.2.1
-    optionalDependencies:
-      '@types/node': 22.19.1
-      '@vitest/browser-playwright': 5.1.2(playwright@1.59.1)(vite@7.3.3(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(tsx@4.20.6)(yaml@2.8.2))(vitest@5.1.2)
-      '@vitest/browser-preview': 5.1.2(vite@7.3.3(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(tsx@4.20.6)(yaml@2.8.2))(vitest@5.1.2)
       '@vitest/ui': 5.1.2(vitest@5.1.2)
       happy-dom: 20.8.9
     transitivePeerDependencies:
