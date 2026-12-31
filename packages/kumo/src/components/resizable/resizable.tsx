@@ -207,6 +207,7 @@ const ResizableHandle = React.forwardRef<HTMLDivElement, ResizableHandleProps>(
     );
 
     return (
+      // oxlint-disable-next-line jsx-a11y-js/no-noninteractive-element-interactions -- a window splitter is an interactive separator
       <div
         ref={(node) => {
           (handleRef as React.MutableRefObject<HTMLDivElement | null>).current =
@@ -216,6 +217,7 @@ const ResizableHandle = React.forwardRef<HTMLDivElement, ResizableHandleProps>(
             (ref as React.MutableRefObject<HTMLDivElement | null>).current =
               node;
         }}
+        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an `<hr>` cannot contain the handle
         role="separator"
         aria-orientation={isHorizontal ? "vertical" : "horizontal"}
         // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a window splitter is a focusable separator

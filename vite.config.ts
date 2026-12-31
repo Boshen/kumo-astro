@@ -19,14 +19,12 @@ export default defineConfig({
   lint: {
     extends: [cloudflare],
     env: cloudflare.env,
-    ignorePatterns: [
-      ...cloudflare.ignorePatterns,
-      // Oxlint ends the frontmatter at the first `---`, but these pages have
-      // template strings that contain `---`, so it cannot parse them.
-      "packages/kumo-studio/src/pages/blocks/*.astro",
-    ],
+    ignorePatterns: cloudflare.ignorePatterns,
     // The registry-based rules read files that `pnpm --filter @cloudflare/kumo build` generates.
-    jsPlugins: ["./packages/kumo/lint/kumo-plugin.js"],
+    jsPlugins: [
+      "./packages/kumo/lint/kumo-plugin.js",
+      { name: "jsx-a11y-js", specifier: "eslint-plugin-jsx-a11y" },
+    ],
     categories: {
       correctness: "error",
     },
@@ -123,7 +121,6 @@ export default defineConfig({
       {
         files: ["**/*.test.{ts,tsx}"],
         rules: {
-          "typescript/no-meaningless-void-operator": "off",
           "vitest/expect-expect": "off",
           "vitest/no-conditional-expect": "off",
           // Assertions are awaited together with `Promise.all`.
@@ -138,23 +135,16 @@ export default defineConfig({
           "kumo/enforce-variant-standard": "error",
           "kumo/no-deprecated-props": "error",
           "jsx-a11y/aria-proptypes": "error",
-          "jsx-a11y/control-has-associated-label": "warn",
-          "jsx-a11y/interactive-supports-focus": "error",
           "jsx-a11y/no-autofocus": "off",
-          "jsx-a11y/no-interactive-element-to-noninteractive-role": "error",
-          "jsx-a11y/no-noninteractive-element-interactions": "error",
-          "jsx-a11y/no-noninteractive-element-to-interactive-role": "error",
           "jsx-a11y/no-static-element-interactions": "error",
+          // The Oxlint versions of these report fewer elements and roles.
+          "jsx-a11y/control-has-associated-label": "off",
+          "jsx-a11y-js/control-has-associated-label": "warn",
+          "jsx-a11y-js/interactive-supports-focus": "error",
+          "jsx-a11y-js/no-interactive-element-to-noninteractive-role": "error",
+          "jsx-a11y-js/no-noninteractive-element-interactions": "error",
+          "jsx-a11y-js/no-noninteractive-element-to-interactive-role": "error",
         },
-      },
-      {
-        // Changing these tags would change the DOM that consumers style against.
-        files: [
-          "packages/kumo/src/components/loader/loader.tsx",
-          "packages/kumo/src/components/resizable/resizable.tsx",
-          "packages/kumo/src/components/toggle-group/toggle-group.tsx",
-        ],
-        rules: { "jsx-a11y/prefer-tag-over-role": "off" },
       },
       {
         files: [
@@ -171,18 +161,10 @@ export default defineConfig({
           "packages/kumo-studio/src/components/demos/**",
         ],
         rules: {
-          "jsx-a11y/anchor-has-content": "off",
-          "jsx-a11y/anchor-is-valid": "off",
-          "jsx-a11y/click-events-have-key-events": "off",
           "jsx-a11y/control-has-associated-label": "off",
           "jsx-a11y/no-static-element-interactions": "off",
           "react/jsx-no-target-blank": "off",
         },
-      },
-      {
-        // Mirrors the React Switch, which also uses `dark:` for its track colors.
-        files: ["packages/kumo-astro/src/components/Switch.astro"],
-        rules: { "kumo/no-tailwind-dark-variant": "off" },
       },
       {
         // Written for the Figma sandbox, where `var` and `@ts-ignore` work
@@ -194,6 +176,78 @@ export default defineConfig({
           "eslint/prefer-arrow-callback": "off",
           "typescript/ban-ts-comment": "off",
           "unicorn/prefer-string-raw": "off",
+        },
+      },
+      {
+        // On before; the preset turns these off or makes them weaker for some
+        // files, so this comes last.
+        files: ["**/*"],
+        rules: {
+          "eslint/constructor-super": "error",
+          "eslint/no-class-assign": "error",
+          "eslint/no-const-assign": "error",
+          "eslint/no-dupe-class-members": "error",
+          "eslint/no-dupe-keys": "error",
+          "eslint/no-func-assign": "error",
+          "eslint/no-import-assign": "error",
+          "eslint/no-new-native-nonconstructor": "error",
+          "eslint/no-obj-calls": "error",
+          "eslint/no-setter-return": "error",
+          "eslint/no-this-before-super": "error",
+          "eslint/no-unsafe-negation": "error",
+          "eslint/no-unused-vars": [
+            "error",
+            {
+              args: "after-used",
+              argsIgnorePattern: "^_",
+              varsIgnorePattern: "^_",
+            },
+          ],
+          "eslint/no-with": "error",
+          "typescript/await-thenable": [
+            "error",
+            { allowMixedPromiseArrays: false },
+          ],
+          "typescript/no-meaningless-void-operator": "error",
+          "typescript/unbound-method": "error",
+        },
+      },
+      {
+        // The `suspicious` rules that these packages had as warnings. Rules that
+        // are errors above are not repeated.
+        files: [
+          "packages/kumo/**",
+          "packages/kumo-docs-astro/**",
+          "packages/kumo-studio/**",
+        ],
+        rules: {
+          "eslint/block-scoped-var": "warn",
+          "eslint/no-extend-native": "warn",
+          "eslint/no-new": "warn",
+          "eslint/no-unneeded-ternary": "warn",
+          "eslint/no-useless-concat": "warn",
+          "eslint/no-useless-constructor": "warn",
+          "oxc/no-async-endpoint-handlers": "warn",
+          "oxc/no-this-in-exported-function": "warn",
+          "typescript/no-extraneous-class": "warn",
+          "typescript/no-unnecessary-boolean-literal-compare": "warn",
+          "typescript/no-unnecessary-type-arguments": "warn",
+          "typescript/no-unsafe-enum-comparison": "warn",
+          "unicorn/consistent-function-scoping": "warn",
+          "unicorn/no-accessor-recursion": "warn",
+          "unicorn/no-instanceof-builtins": "warn",
+          "unicorn/prefer-add-event-listener": "warn",
+          "unicorn/require-module-specifiers": "warn",
+          "unicorn/require-post-message-target-origin": "warn",
+        },
+      },
+      {
+        // Off in packages/kumo: the fixes use ES2023 array methods, which the
+        // library avoids in its published output.
+        files: ["packages/kumo-docs-astro/**", "packages/kumo-studio/**"],
+        rules: {
+          "unicorn/no-array-reverse": "warn",
+          "unicorn/no-array-sort": "warn",
         },
       },
     ],

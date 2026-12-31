@@ -7,6 +7,7 @@ export function HoverCardUserDemo() {
       <div className="relative inline-block">
         <HoverCard openDelay={300} closeDelay={200}>
           <HoverCard.Trigger>
+            {/* oxlint-disable-next-line jsx-a11y/anchor-is-valid -- placeholder link in a demo */}
             <a
               href="#"
               className="text-kumo-link underline underline-offset-2 text-sm"
@@ -50,6 +51,7 @@ export function HoverCardLinkPreviewDemo() {
       <div className="relative inline-block">
         <HoverCard openDelay={300} closeDelay={200}>
           <HoverCard.Trigger>
+            {/* oxlint-disable-next-line jsx-a11y/anchor-is-valid -- placeholder link in a demo */}
             <a
               href="#"
               className="text-kumo-link underline underline-offset-2 text-sm"

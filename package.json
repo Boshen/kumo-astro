@@ -49,6 +49,7 @@
     "@octokit/rest": "22.0.1",
     "@types/node": "catalog:",
     "@types/pngjs": "^6.0.5",
+    "eslint-plugin-jsx-a11y": "catalog:",
     "lefthook": "2.0.12",
     "pixelmatch": "^7.1.0",
     "pngjs": "^7.0.0",

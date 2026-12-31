@@ -145,12 +145,14 @@ export function TabsRenderPropDemo() {
         {
           value: "tab2",
           label: "Link Tab",
+          // oxlint-disable-next-line jsx-a11y/anchor-has-content -- the tab label is in props
           render: (props) => <a {...props} href="#tab2" />,
         },
         {
           value: "tab3",
           label: "Cloudflare",
           render: (props) => (
+            // oxlint-disable-next-line jsx-a11y/anchor-has-content -- the tab label is in props
             <a {...props} href="https://cloudflare.com" target="_blank" />
           ),
         },

@@ -163,6 +163,7 @@ function ToggleGroupRoot({
       }}
     >
       <div
+        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- another tag would change the DOM that consumers style
         role="group"
         className={cn(
           "inline-flex items-center",

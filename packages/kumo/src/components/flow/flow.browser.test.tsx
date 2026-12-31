@@ -231,6 +231,7 @@ describe("Flow Integration", () => {
       // beforeScroll captured above is still valid for a reference comparison;
       // the key assertion is that assertPathConnects above did not throw,
       // meaning the paths still connect the correct nodes after the scroll.
+      // oxlint-disable-next-line typescript/no-meaningless-void-operator -- marks the variable as used
       void beforeScroll; // suppress unused variable warning
     });
 
