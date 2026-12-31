@@ -91,7 +91,7 @@ if (alreadyMerged) {
       path.startsWith(".github/") ||
       path.startsWith(".opencode/") ||
       path === "AGENTS.md" ||
-      path === "lefthook.yml";
+      path.startsWith(".vite-hooks/");
     const stage = preferFork ? 2 : 3;
     const hasPreferredVersion =
       spawnSync("git", ["show", `:${stage}:${path}`], { stdio: "ignore" })
@@ -108,7 +108,7 @@ if (alreadyMerged) {
       path.startsWith(".github/") ||
       path.startsWith(".opencode/") ||
       path === "AGENTS.md" ||
-      path === "lefthook.yml";
+      path.startsWith(".vite-hooks/");
     const preferredCommit = preferFork ? forkHead : productionCommit;
     const hasPreferredVersion =
       spawnSync("git", ["cat-file", "-e", `${preferredCommit}:${path}`], {

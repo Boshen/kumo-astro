@@ -11,13 +11,16 @@
     "build": "pnpm --filter @cloudflare/kumo-docs-astro build",
     "codegen": "pnpm --filter @cloudflare/kumo-docs-astro codegen:demos && pnpm --filter @cloudflare/kumo codegen",
     "build:all": "pnpm -r build",
+    "check": "vp check",
+    "check:fix": "vp check --fix",
     "changeset": "tsx ci/scripts/ensure-changeset-config.ts && changeset",
     "clean": "pnpm -r exec rm -rf dist build .astro .wrangler node_modules",
     "dev": "pnpm codegen && pnpm --filter @cloudflare/kumo-docs-astro dev",
     "format": "vp fmt --write",
     "format:check": "vp fmt --check",
-    "lint": "vp lint packages/*/src",
+    "lint": "vp lint",
     "lockfile-check": "pnpm install --no-frozen-lockfile && git diff --exit-code pnpm-lock.yaml",
+    "prepare": "vp config --no-agent || exit 0",
     "preview": "pnpm --filter @cloudflare/kumo-docs-astro preview",
     "publish:beta": "echo 'ERROR: Publishing is disabled in this fork. See DOCS/PUBLISH.md.' && exit 1",
     "deploy:kumo-docs-preview": "bash ci/versioning/deploy-kumo-docs-preview.sh",
@@ -39,7 +42,6 @@
   },
   "pnpm": {
     "onlyBuiltDependencies": [
-      "lefthook",
       "workerd"
     ]
   },
@@ -50,7 +52,6 @@
     "@types/node": "catalog:",
     "@types/pngjs": "^6.0.5",
     "eslint-plugin-jsx-a11y": "catalog:",
-    "lefthook": "2.0.12",
     "pixelmatch": "^7.1.0",
     "pngjs": "^7.0.0",
     "tsx": "catalog:",

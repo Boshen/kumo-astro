@@ -6,7 +6,7 @@ How `@cloudflare/kumo` and `@cloudflare/kumo-astro` are versioned and published 
 
 ## Overview
 
-Versioning is managed by [Changesets](https://github.com/changesets/changesets). Every PR that modifies `packages/kumo/` or `packages/kumo-astro/` must include a changeset file — enforced by the pre-push hook (`lefthook`) and the `changeset` job in `pullrequest.yml`.
+Versioning is managed by [Changesets](https://github.com/changesets/changesets). Every PR that modifies `packages/kumo/` or `packages/kumo-astro/` must include a changeset file — enforced by the pre-push hook (`.vite-hooks/pre-push`) and the `changeset` job in `pullrequest.yml`.
 
 There are three publish paths:
 

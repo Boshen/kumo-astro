@@ -46,6 +46,5 @@ catalog:
 allowBuilds:
   '@parcel/watcher': true
   esbuild: true
-  lefthook: true
   sharp: true
   workerd: true

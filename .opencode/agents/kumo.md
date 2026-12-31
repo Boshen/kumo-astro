@@ -117,6 +117,7 @@ The packages have cross-dependencies. Order matters:
 ```bash
 # Development
 pnpm dev                                    # Docs dev server (localhost:4321)
+pnpm check                                  # Format check and lint (vp check)
 pnpm lint                                   # vp lint (Oxlint) + custom rules
 pnpm typecheck                              # TypeScript check all packages
 

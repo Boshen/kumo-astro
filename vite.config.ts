@@ -19,11 +19,18 @@ export default defineConfig({
   lint: {
     extends: [cloudflare],
     env: cloudflare.env,
-    ignorePatterns: cloudflare.ignorePatterns,
     // The registry-based rules read files that `pnpm --filter @cloudflare/kumo build` generates.
     jsPlugins: [
       "./packages/kumo/lint/kumo-plugin.js",
       { name: "jsx-a11y-js", specifier: "eslint-plugin-jsx-a11y" },
+    ],
+    // Only `packages/*/src` is linted.
+    ignorePatterns: [
+      ...cloudflare.ignorePatterns,
+      "/*",
+      "!/packages",
+      "/packages/*/*",
+      "!/packages/*/src",
     ],
     categories: {
       correctness: "error",
@@ -36,6 +43,7 @@ export default defineConfig({
       reportUnusedDisableDirectives: "off",
     },
     rules: {
+      "vite-plus/prefer-vite-plus-imports": "error",
       "kumo/no-cross-package-imports": "error",
       "kumo/no-primitive-colors": "error",
       "kumo/no-tailwind-dark-variant": "error",

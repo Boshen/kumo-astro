@@ -221,7 +221,7 @@ pnpm dev   # Start docs site at localhost:4321
 #### Common commands
 
 ```bash
-pnpm lint
+pnpm check                            # Format check and lint
 pnpm typecheck
 pnpm --filter @cloudflare/kumo test   # Run kumo unit tests
 pnpm test:astro                       # Run kumo-astro Playwright tests
@@ -288,7 +288,7 @@ Five workflows run on every pull request:
 
 #### Changesets
 
-Both `@cloudflare/kumo` and `@cloudflare/kumo-astro` require a changeset on every PR that modifies their source. The pre-push hook (`lefthook`) and CI enforce this automatically.
+Both `@cloudflare/kumo` and `@cloudflare/kumo-astro` require a changeset on every PR that modifies their source. The pre-push hook (`.vite-hooks/pre-push`) and CI enforce this automatically.
 
 ```bash
 pnpm changeset   # follow prompts — select the package(s) you changed

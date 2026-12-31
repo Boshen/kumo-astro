@@ -24,7 +24,7 @@ kumo/
 ├── vite.config.ts                # Lint and format config for the whole workspace
 ├── .changeset/                   # Changeset files
 ├── .github/workflows/            # 6 workflow YAMLs (release, pullrequest, preview, etc.)
-└── lefthook.yml                  # Pre-push changeset validation
+└── .vite-hooks/pre-push          # Pre-push changeset validation
 ```
 
 ## WHERE TO LOOK
@@ -72,7 +72,7 @@ kumo/
 - **Optional for `kumo-docs-astro`**: Version appears in `/api/version` endpoint (debugging) but nothing depends on it
 - **Not needed for `kumo-figma`**: Figma plugin, not published to npm
 - **Not needed for `kumo-blocks`**: Private showcase site, not published
-- **Pre-push hook**: Lefthook validates before push. Bypass: `git push --no-verify`
+- **Pre-push hook**: `.vite-hooks/pre-push` (Vite+) validates before push. Bypass: `git push --no-verify`
 - **AI agents NEVER**: `pnpm version`, `pnpm release`, `pnpm publish:beta`, `pnpm release:production`
 
 ### Pull Request Descriptions
@@ -215,6 +215,8 @@ pnpm --filter @cloudflare/kumo-blocks typecheck    # astro check
 ```bash
 # Cross-cutting
 pnpm dev                                          # Docs dev server (localhost:4321)
+pnpm check                                        # Format check and lint (vp check)
+pnpm check:fix                                    # Format and fix lint findings
 pnpm lint                                         # vp lint (Oxlint) + custom rules
 pnpm format                                       # vp fmt (Oxfmt)
 pnpm typecheck                                    # TypeScript check all packages

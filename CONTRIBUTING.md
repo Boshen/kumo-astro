@@ -117,7 +117,7 @@ While each workspace has its own dependencies, you install the dependencies usin
 
 The code in the repository is checked for type checking, formatting, linting and testing errors when you push a commit.
 
-When doing normal development, you may want to run these checks individually.
+When doing normal development, you may want to run these checks individually. `pnpm check` runs the lint and format checks together, and `pnpm check:fix` fixes what it can.
 
 ### Type Checking
 
