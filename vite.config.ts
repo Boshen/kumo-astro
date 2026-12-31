@@ -37,8 +37,7 @@ export default defineConfig({
     },
     options: {
       typeAware: true,
-      // `pnpm typecheck` runs `tsc` and `astro check` as a separate CI step.
-      typeCheck: false,
+      typeCheck: true,
       // Some existing comments name rules that are off below.
       reportUnusedDisableDirectives: "off",
     },

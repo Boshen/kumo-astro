@@ -69,8 +69,8 @@ function HoverCardRoot({
   children,
 }: HoverCardProps) {
   const [open, setOpen] = useState(false);
-  const openTimer = useRef<ReturnType<typeof setTimeout>>();
-  const closeTimer = useRef<ReturnType<typeof setTimeout>>();
+  const openTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const handleSetOpen = useCallback(
     (value: boolean) => {

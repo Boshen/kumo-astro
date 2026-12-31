@@ -26,7 +26,10 @@ export const KUMO_NATIVE_SELECT_DEFAULT_VARIANTS = {
 export type KumoNativeSelectSize =
   keyof typeof KUMO_NATIVE_SELECT_VARIANTS.size;
 
-export interface NativeSelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
+export interface NativeSelectProps extends Omit<
+  React.SelectHTMLAttributes<HTMLSelectElement>,
+  "size"
+> {
   /**
    * Size of the select element.
    * @default "base"
