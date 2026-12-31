@@ -260,8 +260,6 @@ jobs:
 
       - name: Install Dependencies
         uses: ./.github/actions/install-dependencies
-        with:
-          filter: "@cloudflare/kumo..."
 
       - name: Run Visual Regression
         env:
