@@ -223,6 +223,9 @@ export default defineConfig({
       entry: packEntries,
       format: "esm",
       platform: "browser",
+      // Rolldown replaces NODE_ENV for browser builds. Keep it, so that apps
+      // still get the development warnings.
+      define: { "process.env.NODE_ENV": "process.env.NODE_ENV" },
       dts: false,
       alias,
       // Don't clear dist/ on every rebuild in dev
