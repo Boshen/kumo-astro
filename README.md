@@ -221,7 +221,7 @@ pnpm dev   # Start docs site at localhost:4321
 #### Common commands
 
 ```bash
-pnpm check                            # Format check and lint
+pnpm check                            # Format, lint and types
 pnpm typecheck
 pnpm --filter @cloudflare/kumo test   # Run kumo unit tests
 pnpm test:astro                       # Run kumo-astro Playwright tests

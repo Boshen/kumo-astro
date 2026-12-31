@@ -215,11 +215,11 @@ pnpm --filter @cloudflare/kumo-blocks typecheck    # astro check
 ```bash
 # Cross-cutting
 pnpm dev                                          # Docs dev server (localhost:4321)
-pnpm check                                        # Format check and lint (vp check)
-pnpm check:fix                                    # Format and fix lint findings
+pnpm check                                        # Format, lint and types (vp check); builds kumo first
+pnpm check:fix                                    # Same, and fixes what it can
 pnpm lint                                         # vp lint (Oxlint) + custom rules
 pnpm format                                       # vp fmt (Oxfmt)
-pnpm typecheck                                    # TypeScript check all packages
+pnpm typecheck                                    # tsc and astro check in every package
 pnpm changeset                                    # Create changeset (required for kumo changes)
 
 # Package-specific (see child AGENTS.md for full lists)
@@ -241,7 +241,7 @@ kumo codegen:registry → ai/component-registry.{json,md} + ai/schemas.ts
 kumo-figma build:data → generated/*.json → vp pack → code.js (IIFE, ES2017)
 ```
 
-Cross-package dependency: registry codegen requires docs demo metadata. Run `codegen:demos` in docs before `codegen:registry` in kumo.
+Cross-package dependency: registry codegen requires docs demo metadata. The tasks in the root `vite.config.ts` run these steps in order and cache them: `vp run build:kumo`.
 
 ## TOOLCHAIN
 
