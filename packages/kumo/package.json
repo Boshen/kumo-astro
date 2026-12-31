@@ -469,9 +469,9 @@
     "registry": "https://registry.npmjs.org"
   },
   "scripts": {
-    "prepublishOnly": "pnpm run build && pnpm run test:unit",
-    "build": "pnpm run codegen:registry && vp build --mode production && tsx scripts/css-build.ts && tsx src/command-line/build-cli.ts",
-    "dev": "vp build --watch --mode development",
+    "prepublishOnly": "pnpm run build && pnpm run typecheck && pnpm run test:unit",
+    "build": "pnpm run codegen:registry && vp pack && tsx scripts/css-build.ts",
+    "dev": "vp pack --watch",
     "new:component": "plop component",
     "clean": "rm -rf dist",
     "codegen": "pnpm run codegen:primitives && pnpm run codegen:themes && pnpm run codegen:registry",
@@ -529,7 +529,6 @@
     "@vitejs/plugin-react": "^5.1.4",
     "@vitest/browser-playwright": "catalog:",
     "@vitest/ui": "catalog:",
-    "esbuild": "0.27.2",
     "glob": "13.0.0",
     "happy-dom": "catalog:",
     "playwright": "catalog:",
@@ -540,7 +539,6 @@
     "tsx": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
-    "vite-plugin-dts": "catalog:",
     "vite-plus": "catalog:",
     "vitest": "catalog:",
     "vitest-browser-react": "^2.0.5",

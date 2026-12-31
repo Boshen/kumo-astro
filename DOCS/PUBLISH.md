@@ -70,13 +70,12 @@ changeset version
 pnpm run release
   └─► pnpm build:all && changeset publish
 
-pnpm build:all  →  pnpm -r build (every package):
+pnpm build:all  →  build script of every package:
   packages/kumo:
     1. codegen:registry  →  pnpm --filter kumo-docs-astro codegen:demos
                              then tsx scripts/component-registry/index.ts
-    2. vite build --mode production  →  dist/
+    2. vp pack  →  dist/ (library, declarations and CLI)
     3. tsx scripts/css-build.ts
-    4. tsx src/command-line/build-cli.ts
 
   packages/kumo-astro:
     tsc --noEmit  (type-check only — see Known Gaps)
@@ -90,7 +89,7 @@ pnpm build:all  →  pnpm -r build (every package):
 changeset publish:
   - publishes all non-private packages with unpublished versions
   - prepublishOnly hook fires per package:
-      pnpm run build (again) + pnpm run test:unit
+      pnpm run build (again) + pnpm run typecheck + pnpm run test:unit
   - creates git tags and pushes them
 ```
 

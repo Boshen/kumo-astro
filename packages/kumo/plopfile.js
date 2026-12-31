@@ -75,8 +75,8 @@ export default function (plop) {
       actions.push({
         type: "modify",
         path: "vite.config.ts",
-        pattern: /(        \/\/ PLOP_INJECT_COMPONENT_ENTRY)/,
-        template: `        'components/${kebabName}': resolve(__dirname, 'src/components/${kebabName}/index.ts'),\n$1`,
+        pattern: /(  \/\/ PLOP_INJECT_COMPONENT_ENTRY)/,
+        template: `  "components/${kebabName}": resolve(__dirname, "src/components/${kebabName}/index.ts"),\n$1`,
       });
 
       // 7. Update package.json exports using proper JSON manipulation
@@ -85,7 +85,7 @@ export default function (plop) {
         path: "package.json",
         transform: (packageJson) => {
           // Create the new export entry
-          // Note: With preserveModules: true in vite.config.ts:
+          // Note: `vp pack` writes:
           // - JS files are flat: dist/components/[name].js
           // - Type files are nested: dist/src/components/[name]/index.d.ts
           const newExport = {

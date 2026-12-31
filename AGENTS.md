@@ -245,18 +245,18 @@ Cross-package dependency: registry codegen requires docs demo metadata. The task
 
 ## TOOLCHAIN
 
-| Tool       | Version   | Notes                                                                                                   |
-| ---------- | --------- | ------------------------------------------------------------------------------------------------------- |
-| Node       | ^24.12.0  | Engine constraint                                                                                       |
-| pnpm       | >=10.21.0 | Workspace manager                                                                                       |
-| TypeScript | 5.9.2     | Via pnpm catalog                                                                                        |
-| Vite+      | 1.12.0    | `vp build`, `vp test`, `vp lint` and `vp fmt`. The Astro sites use the Vite version that Astro installs |
-| Tailwind   | 4.1.17    | v4 with `light-dark()` tokens                                                                           |
-| Oxlint     | Vite+     | `@cloudflare/oxlint-config` + 5 custom JS rules, configured in the root `vite.config.ts`                |
-| Oxfmt      | Vite+     | Configured in the root `vite.config.ts`                                                                 |
-| Vitest     | Vite+     | happy-dom env, v8 coverage                                                                              |
-| Changesets | latest    | Version management                                                                                      |
-| Astro      | latest    | Docs framework                                                                                          |
+| Tool       | Version   | Notes                                                                                                  |
+| ---------- | --------- | ------------------------------------------------------------------------------------------------------ |
+| Node       | ^24.12.0  | Engine constraint                                                                                      |
+| pnpm       | >=10.21.0 | Workspace manager                                                                                      |
+| TypeScript | 5.9.2     | Via pnpm catalog                                                                                       |
+| Vite+      | 1.12.0    | `vp pack`, `vp test`, `vp lint` and `vp fmt`. The Astro sites use the Vite version that Astro installs |
+| Tailwind   | 4.1.17    | v4 with `light-dark()` tokens                                                                          |
+| Oxlint     | Vite+     | `@cloudflare/oxlint-config` + 5 custom JS rules, configured in the root `vite.config.ts`               |
+| Oxfmt      | Vite+     | Configured in the root `vite.config.ts`                                                                |
+| Vitest     | Vite+     | happy-dom env, v8 coverage                                                                             |
+| Changesets | latest    | Version management                                                                                     |
+| Astro      | latest    | Docs framework                                                                                         |
 
 ## SECURITY
 

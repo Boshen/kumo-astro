@@ -298,7 +298,7 @@ describe.skipIf(!isBuilt)("Export Path Validation (Post-Build)", () => {
       if (hasPreserveModules) {
         // With preserveModules, build output is flattened
         // JS: dist/components/button.js
-        // Types: dist/src/components/button/index.d.ts (from vite-plugin-dts)
+        // Types: dist/src/components/button/index.d.ts (from vp pack)
 
         const exports = packageJson.exports;
         const mismatches: string[] = [];
@@ -346,7 +346,7 @@ describe.skipIf(!isBuilt)("Export Path Validation (Post-Build)", () => {
 
         if (mismatches.length > 0) {
           console.error(
-            "\n❌ Export paths do not match vite build configuration:",
+            "\n❌ Export paths do not match the vp pack configuration:",
           );
           mismatches.forEach((msg) => console.error(`   ${msg}`));
         }
