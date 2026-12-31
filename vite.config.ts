@@ -1,7 +1,84 @@
 import cloudflare from "@cloudflare/oxlint-config/vite-plus";
 import { defineConfig } from "vite-plus";
 
+// List the sources by hand: automatic tracking would also record files that
+// these tasks generate. Same lists as cloudflare/kumo.
+const toolchainInputs = [
+  "package.json",
+  "pnpm-lock.yaml",
+  "pnpm-workspace.yaml",
+  ".nvmrc",
+  "tsconfig.json",
+  "vite.config.ts",
+];
+const demoInputs = [
+  ...toolchainInputs,
+  "packages/kumo-docs-astro/package.json",
+  "packages/kumo-docs-astro/tsconfig.json",
+  "packages/kumo-docs-astro/scripts/extract-demo-examples.ts",
+  "packages/kumo-docs-astro/src/components/demos/**",
+];
+const registryInputs = [
+  ...demoInputs,
+  "packages/kumo/package.json",
+  "packages/kumo/tsconfig.json",
+  "packages/kumo/src/**",
+  "packages/kumo/scripts/**",
+];
+
 export default defineConfig({
+  run: {
+    // The commands use pnpm because a task that calls `vp run` is not cached:
+    // https://github.com/voidzero-dev/vite-plus/issues/2238
+    tasks: {
+      "gen:demos": {
+        command: "pnpm --filter @cloudflare/kumo-docs-astro codegen:demos",
+        cache: {
+          input: demoInputs,
+          output: ["packages/kumo-docs-astro/dist/demo-metadata.json"],
+        },
+      },
+      "gen:registry": {
+        command: "tsx packages/kumo/scripts/component-registry/index.ts",
+        dependsOn: ["gen:demos"],
+        cache: {
+          input: registryInputs,
+          // `build:kumo` runs this script again and reads its cache file.
+          output: [
+            "packages/kumo/ai/**",
+            "packages/kumo/.cache/component-registry-cache.json",
+          ],
+        },
+      },
+      "build:kumo": {
+        command: "pnpm --filter @cloudflare/kumo build",
+        dependsOn: ["gen:registry"],
+        cache: {
+          input: [
+            ...demoInputs,
+            ".gitignore",
+            "packages/kumo/**",
+            "!packages/kumo/node_modules/**",
+            "!packages/kumo/ai/**",
+            "!packages/kumo/dist/**",
+            "!packages/kumo/.cache/**",
+            "!packages/kumo/**/*.tsbuildinfo",
+          ],
+          output: ["packages/kumo/dist/**", "packages/kumo/ai/**"],
+        },
+      },
+      // The Figma sources import these files, so type checks need them.
+      "gen:figma-data": {
+        command: "pnpm --filter @cloudflare/kumo-figma build:data",
+      },
+      // Not cached: the site shows the commit and the build time.
+      "build:docs": {
+        command: "pnpm --filter @cloudflare/kumo-docs-astro build",
+        dependsOn: ["build:kumo"],
+        cache: false,
+      },
+    },
+  },
   fmt: {
     printWidth: 80,
     sortPackageJson: false,
@@ -19,7 +96,7 @@ export default defineConfig({
   lint: {
     extends: [cloudflare],
     env: cloudflare.env,
-    // The registry-based rules read files that `pnpm --filter @cloudflare/kumo build` generates.
+    // The registry-based rules read files that `vp run build:kumo` generates.
     jsPlugins: [
       "./packages/kumo/lint/kumo-plugin.js",
       { name: "jsx-a11y-js", specifier: "eslint-plugin-jsx-a11y" },
