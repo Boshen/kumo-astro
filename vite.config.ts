@@ -250,6 +250,23 @@ export default defineConfig({
           "react/jsx-no-target-blank": "off",
         },
       },
+      // The docs and the component registry show the source of these demos, so
+      // the exceptions are here and not in comments.
+      {
+        // Placeholder links.
+        files: ["packages/*/src/components/demos/HoverCardDemo.tsx"],
+        rules: { "jsx-a11y/anchor-is-valid": "off" },
+      },
+      {
+        // The tab label is in the props.
+        files: ["packages/*/src/components/demos/TabsDemo.tsx"],
+        rules: { "jsx-a11y/anchor-has-content": "off" },
+      },
+      {
+        // `kumo add` copies these tests to projects that may not have Vite+.
+        files: ["packages/kumo/src/blocks/**/*.test.{ts,tsx}"],
+        rules: { "vite-plus/prefer-vite-plus-imports": "off" },
+      },
       {
         // Written for the Figma sandbox, where `var` and `@ts-ignore` work
         // around missing globals and typings.
