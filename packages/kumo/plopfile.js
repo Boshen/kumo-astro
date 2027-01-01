@@ -1,3 +1,4 @@
+import { execSync } from "child_process";
 import fs from "fs";
 
 export default function (plop) {
@@ -8,7 +9,7 @@ export default function (plop) {
     const modifiedJson = config.transform(packageJson);
     fs.writeFileSync(
       filePath,
-      JSON.stringify(modifiedJson, null, "\t") + "\n",
+      JSON.stringify(modifiedJson, null, 2) + "\n",
       "utf8",
     );
     return `Modified ${filePath}`;
@@ -113,7 +114,22 @@ export default function (plop) {
         },
       });
 
-      // 8. Success message
+      // 8. Format the new and changed files. Line breaks depend on the name.
+      actions.push(() => {
+        const files = [
+          `src/components/${kebabName}`,
+          "src/index.ts",
+          "vite.config.ts",
+          "package.json",
+        ].map((file) => `packages/kumo/${file}`);
+        execSync(`vp fmt --write ${files.join(" ")}`, {
+          cwd: "../..",
+          stdio: ["ignore", "ignore", "inherit"],
+        });
+        return "Formatted the files";
+      });
+
+      // 9. Success message
       actions.push(() => {
         console.log("\n✅ Component scaffolded successfully!");
         console.log(`\n📁 Files created:`);
