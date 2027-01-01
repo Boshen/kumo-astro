@@ -89,7 +89,9 @@ export default defineConfig({
       "**/.astro/**",
       "**/CHANGELOG.md",
       "**/theme-{fedramp,kumo}.css",
-      "packages/kumo-docs-astro/dist.md",
+      "packages/{kumo-docs-astro,kumo-studio}/dist.md",
+      // Formatting joins the import lines in its code samples.
+      "DOCS/UPDATE-DOCS.md",
       "packages/kumo-screenshot-worker/worker-configuration.d.ts",
     ],
   },
